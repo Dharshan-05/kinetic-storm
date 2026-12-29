@@ -1,9 +1,11 @@
 import type { LevelConfig, LevelId } from '../types/game';
 
-export const LEVELS: Record<LevelId, LevelConfig> = {
+export const TOTAL_LEVELS = 20;
+
+export const LEVELS: Record<number, LevelConfig> = {
   1: {
     id: 1,
-    code: 'LEVEL 1 / 2',
+    code: 'LEVEL 1 / 20',
     name: 'Calibration Mode',
     subtitle: 'Controlled Tutorial',
     description:
@@ -68,7 +70,7 @@ export const LEVELS: Record<LevelId, LevelConfig> = {
   },
   2: {
     id: 2,
-    code: 'LEVEL 2 / 2',
+    code: 'LEVEL 2 / 20',
     name: 'Storm Protocol',
     subtitle: 'Dual-Target Emergency',
     description:
@@ -150,6 +152,10 @@ export const LEVELS: Record<LevelId, LevelConfig> = {
 
 export const MIRROR_ANGLES = [0, 45, 90, 135] as const;
 
+export const LEVEL_IDS: LevelId[] = Object.keys(LEVELS)
+  .map(Number)
+  .sort((a, b) => a - b) as LevelId[];
+
 export function getLevelConfig(id: LevelId): LevelConfig {
-  return LEVELS[id];
+  return LEVELS[id] ?? LEVELS[1];
 }

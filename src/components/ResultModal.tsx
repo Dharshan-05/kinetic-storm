@@ -1,6 +1,7 @@
 import { ArrowRight, Home, RotateCcw, ShieldAlert, Trophy } from 'lucide-react';
-import { getLevelConfig } from '../levels';
+import { getLevelConfig, LEVELS } from '../levels';
 import { useGameStore } from '../store/useGameStore';
+import type { LevelId } from '../types/game';
 
 interface ResultModalProps {
   outcome: 'victory' | 'defeat';
@@ -59,14 +60,14 @@ export function ResultModal({ outcome }: ResultModalProps) {
         </div>
 
         <div className="btn-row">
-          {isWin && activeLevel === 1 && (
+          {isWin && activeLevel < 20 && LEVELS[(activeLevel + 1) as LevelId] && (
             <button
               type="button"
               className="menu-btn menu-btn-amber"
-              onClick={() => startLevel(2)}
+              onClick={() => startLevel((activeLevel + 1) as LevelId)}
               style={{ gap: 8 }}
             >
-              STORM PROTOCOL <ArrowRight size={15} />
+              {activeLevel === 1 ? 'STORM PROTOCOL' : `NEXT: LEVEL ${activeLevel + 1}`} <ArrowRight size={15} />
             </button>
           )}
           <button

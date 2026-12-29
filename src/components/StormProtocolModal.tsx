@@ -1,14 +1,13 @@
 import { CheckCircle2, Play, X, Zap } from 'lucide-react';
-import { LEVELS } from '../levels';
+import { LEVEL_IDS, LEVELS } from '../levels';
 import { useGameStore } from '../store/useGameStore';
-import type { LevelId } from '../types/game';
 
 export function StormProtocolModal() {
   const setModal = useGameStore((s) => s.setModal);
   const startLevel = useGameStore((s) => s.startLevel);
   const progress = useGameStore((s) => s.progress);
 
-  const ids: LevelId[] = [1, 2];
+  const ids = LEVEL_IDS;
 
   return (
     <div className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="protocol-title">
@@ -33,8 +32,13 @@ export function StormProtocolModal() {
         <div className="protocol-grid">
           {ids.map((id) => {
             const level = LEVELS[id];
-            const stats = progress[id];
-            const isAmber = id === 2;
+            const stats = progress[id] ?? {
+              bestScore: 0,
+              bestAccuracy: 0,
+              bestTime: null,
+              completed: false,
+            };
+            const isAmber = id >= 2;
             return (
               <div
                 key={id}
@@ -108,7 +112,7 @@ export function StormProtocolModal() {
                   style={{ gap: 8 }}
                 >
                   {isAmber ? <Zap size={15} /> : <Play size={15} />}
-                  LAUNCH {id === 1 ? 'CALIBRATION' : 'PROTOCOL'}
+                  LAUNCH {id === 1 ? 'CALIBRATION' : `LEVEL ${id}`}
                 </button>
               </div>
             );

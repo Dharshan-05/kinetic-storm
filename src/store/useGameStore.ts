@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { audioEngine } from '../audio/audioEngine';
+import { LEVEL_IDS } from '../levels';
 import {
   createInitialSimulation,
   triggerKineticSurge,
@@ -28,10 +29,22 @@ const defaultSettings: GameSettings = {
   screenShake: true,
 };
 
-const defaultProgress: Record<LevelId, LevelProgress> = {
-  1: { bestScore: 0, bestAccuracy: 0, bestTime: null, completed: false },
-  2: { bestScore: 0, bestAccuracy: 0, bestTime: null, completed: false },
-};
+const emptyProgressEntry = (): LevelProgress => ({
+  bestScore: 0,
+  bestAccuracy: 0,
+  bestTime: null,
+  completed: false,
+});
+
+function createDefaultProgress(): Record<LevelId, LevelProgress> {
+  const map = {} as Record<LevelId, LevelProgress>;
+  for (let i = 1; i <= 20; i++) {
+    map[i as LevelId] = emptyProgressEntry();
+  }
+  return map;
+}
+
+const defaultProgress: Record<LevelId, LevelProgress> = createDefaultProgress();
 
 function loadSettings(): GameSettings {
   try {
@@ -47,7 +60,14 @@ function loadProgress(): Record<LevelId, LevelProgress> {
   try {
     const raw = localStorage.getItem(STORAGE_KEY_PROGRESS);
     if (!raw) return defaultProgress;
-    return { ...defaultProgress, ...JSON.parse(raw) };
+    const parsed = JSON.parse(raw) as Partial<Record<LevelId, LevelProgress>>;
+    const merged = createDefaultProgress();
+    for (const id of LEVEL_IDS) {
+      if (parsed[id]) {
+        merged[id] = { ...emptyProgressEntry(), ...parsed[id] };
+      }
+    }
+    return merged;
   } catch {
     return defaultProgress;
   }
