@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { LEVEL_IDS, LEVELS, MIRROR_ANGLES, TOTAL_LEVELS } from '../levels';
 import {
   createInitialSimulation,
   nextMirrorAngle,
@@ -105,6 +106,36 @@ describe('KINETIC STORM physics engine', () => {
     expect(sawStageUp).toBe(true);
     expect(sim.stageIndex).toBe(1);
     expect(sim.score).toBeGreaterThan(0);
+  });
+
+  it('registers all 20 levels with valid progressive configurations', () => {
+    expect(TOTAL_LEVELS).toBe(20);
+    expect(LEVEL_IDS).toHaveLength(20);
+    expect(LEVEL_IDS[0]).toBe(1);
+    expect(LEVEL_IDS[19]).toBe(20);
+
+    for (const id of LEVEL_IDS) {
+      const cfg = LEVELS[id];
+      expect(cfg.id).toBe(id);
+      expect(cfg.code).toBe(`LEVEL ${id} / 20`);
+      expect(cfg.stages.length).toBeGreaterThanOrEqual(3);
+      expect(cfg.tolerance).toBeGreaterThan(0);
+
+      const sim = createInitialSimulation(id);
+      expect(sim.powerA + sim.powerB).toBe(100);
+      expect(sim.stability).toBeGreaterThanOrEqual(75);
+
+      for (const stage of cfg.stages) {
+        expect(stage.targetA).toBeGreaterThanOrEqual(20);
+        expect(stage.targetA).toBeLessThanOrEqual(80);
+        expect(MIRROR_ANGLES).toContain(stage.targetMirrorA);
+        expect(MIRROR_ANGLES).toContain(stage.targetMirrorB);
+        expect(stage.holdDuration).toBeGreaterThan(0);
+      }
+    }
+
+    expect(LEVELS[20].tolerance).toBeLessThan(LEVELS[1].tolerance);
+    expect(LEVELS[20].windTorqueFactor).toBeGreaterThan(LEVELS[1].windTorqueFactor);
   });
 
   it('triggers defeat when stability drains to 0%', () => {

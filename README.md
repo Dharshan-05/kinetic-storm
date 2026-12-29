@@ -9,6 +9,7 @@ A futuristic emergency mechanical power-balancing browser game built with **Reac
 - **Main Menu**: Animated industrial turbine, twin triangular mirrors, storm rain, and working navigation (`START SYSTEM`, `STORM PROTOCOL`, `HOW TO PLAY`, `SETTINGS`).
 - **Level 1 — Calibration Mode**: 3-stage guided tutorial introducing the momentum-crank potentiometer, twin-motor balancing, mirror alignment, and wind shifts.
 - **Level 2 — Storm Protocol**: 4-stage emergency challenge with tight tolerance (`±4.5%`), mandatory 45° mirror deflection angles, stalling gust lulls, and a countdown timer.
+- **Levels 3–20 — Full Storm Campaign**: 18 escalating sectors from `Crosswind Drift` to `Apex Storm` with progressively tighter tolerances (down to `±2.5%`), stronger wind torque, longer 4–5 stage sequences, and higher lull risks.
 - **Momentum-Crank Potentiometer**: Physical wiper velocity, damping, gust torque, mouse/touch drag, and keyboard control (`A/D` or `←/→`).
 - **Procedural Web Audio Engine**: Ambient sci-fi drone bed, wind noise scaling with intensity, twin motor hums, dial ticks, mirror clanks, gust warnings, and victory/defeat cues.
 - **Responsive Sci-Fi HUD**: Motor A/B RPM & load telemetry, segmented wind indicator, live Gust Monitor waveform, live Stability ECG waveform, Pause/Restart/Mute controls.
@@ -39,7 +40,7 @@ npm run build    # Type-check and build production bundle to dist/
 
 - `SPEC.md` — Reference analysis, design decisions, and gameplay rules.
 - `src/types/game.ts` — Shared TypeScript interfaces.
-- `src/levels/index.ts` — Level 1 & Level 2 stage definitions.
+- `src/levels/index.ts` — Levels 1–20 campaign stage definitions.
 - `src/engine/physics.ts` — Pure simulation physics (RPM, load, wind, gusts, stability, scoring).
 - `src/engine/renderer.ts` — HTML5 Canvas industrial renderer and mirror hit-testing.
 - `src/audio/audioEngine.ts` — Procedural Web Audio synthesizer.

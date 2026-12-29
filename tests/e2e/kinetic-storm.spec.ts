@@ -173,7 +173,7 @@ test.describe('KINETIC STORM — G0998 Full Browser QA', () => {
     await page.goto('/');
 
     await page.getByRole('button', { name: 'START SYSTEM' }).click();
-    await expect(page.getByText('LEVEL 1 / 2')).toBeVisible();
+    await expect(page.getByText('LEVEL 1 / 20')).toBeVisible();
     await expect(page.getByLabel('Motor A Telemetry')).toBeVisible();
     await expect(page.getByLabel('Motor B Telemetry')).toBeVisible();
     await expect(page.getByLabel('Gust Monitor')).toBeVisible();
@@ -290,8 +290,8 @@ test.describe('KINETIC STORM — G0998 Full Browser QA', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
     await page.getByRole('button', { name: 'STORM PROTOCOL' }).click();
-    await page.getByRole('button', { name: /LAUNCH PROTOCOL/i }).click();
-    await expect(page.getByText('LEVEL 2 / 2')).toBeVisible();
+    await page.getByRole('button', { name: /LAUNCH LEVEL 2$/i }).click();
+    await expect(page.getByText('LEVEL 2 / 20')).toBeVisible();
 
     await page.screenshot({ path: path.join(SHOT_DIR, '09-level2-gameplay.png') });
 
@@ -309,7 +309,7 @@ test.describe('KINETIC STORM — G0998 Full Browser QA', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
     await page.getByRole('button', { name: 'STORM PROTOCOL' }).click();
-    await page.getByRole('button', { name: /LAUNCH PROTOCOL/i }).click();
+    await page.getByRole('button', { name: /LAUNCH LEVEL 2$/i }).click();
 
     const slider = page.getByRole('slider', { name: 'Power distribution potentiometer' });
     const box = await slider.boundingBox();
