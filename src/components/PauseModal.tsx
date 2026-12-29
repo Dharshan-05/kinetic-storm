@@ -1,4 +1,4 @@
-import { Play, RotateCcw, Settings, Home } from 'lucide-react';
+import { Layers, Play, RotateCcw, Settings, Home } from 'lucide-react';
 import { useGameStore } from '../store/useGameStore';
 
 export function PauseModal() {
@@ -24,6 +24,9 @@ export function PauseModal() {
           </button>
           <button type="button" className="menu-btn menu-btn-amber" onClick={restartLevel} style={{ gap: 8 }}>
             <RotateCcw size={15} /> RESTART LEVEL
+          </button>
+          <button type="button" className="menu-btn" onClick={() => setModal('protocol')} style={{ gap: 8 }}>
+            <Layers size={15} /> LEVELS (1–20)
           </button>
           <button type="button" className="menu-btn" onClick={() => setModal('settings')} style={{ gap: 8 }}>
             <Settings size={15} /> SETTINGS

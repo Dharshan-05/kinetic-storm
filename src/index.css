@@ -282,6 +282,26 @@ input:focus-visible {
   width: min(92vw, 460px);
 }
 
+.modal-card-wide {
+  width: min(95vw, 1080px);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 154, 46, 0.55) rgba(8, 16, 30, 0.6);
+}
+
+.modal-card-wide::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modal-card-wide::-webkit-scrollbar-track {
+  background: rgba(8, 16, 30, 0.6);
+  border-radius: 4px;
+}
+
+.modal-card-wide::-webkit-scrollbar-thumb {
+  background: rgba(255, 154, 46, 0.55);
+  border-radius: 4px;
+}
+
 .modal-header {
   display: flex;
   align-items: center;
@@ -1108,20 +1128,64 @@ input:focus-visible {
 }
 
 /* Level Protocol Cards */
+.level-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  gap: 6px;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(100, 140, 190, 0.22);
+}
+
+.level-chip {
+  height: 36px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 154, 46, 0.42);
+  background: rgba(14, 26, 44, 0.9);
+  color: #f4f9ff;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.level-chip:hover {
+  transform: translateY(-1px);
+  border-color: var(--amber);
+  box-shadow: 0 0 12px rgba(255, 154, 46, 0.35);
+}
+
+.level-chip-cyan {
+  border-color: rgba(0, 229, 255, 0.55);
+  color: var(--cyan);
+}
+
+.level-chip-cyan:hover {
+  border-color: var(--cyan);
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.35);
+}
+
+.level-chip-done {
+  border-color: rgba(46, 230, 138, 0.65);
+  background: rgba(16, 48, 36, 0.85);
+  color: var(--ok-green);
+}
+
 .protocol-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+  gap: 12px;
 }
 
 .protocol-card {
-  padding: 16px;
+  padding: 14px;
   background: rgba(12, 24, 42, 0.85);
   border: 1px solid rgba(100, 145, 195, 0.32);
   border-radius: 8px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 /* Responsive adjustments */

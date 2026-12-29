@@ -29,7 +29,7 @@ export function MainMenu() {
             className="menu-btn menu-btn-amber"
             onClick={() => setModal('protocol')}
           >
-            STORM PROTOCOL
+            LEVELS (1–20)
           </button>
           <button
             type="button"

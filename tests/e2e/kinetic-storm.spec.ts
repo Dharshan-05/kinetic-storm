@@ -119,7 +119,7 @@ test.describe('KINETIC STORM — G0998 Full Browser QA', () => {
     await expect(page.getByRole('heading', { name: /KINETIC\s+STORM/i })).toBeVisible();
     await expect(page.locator('canvas.game-canvas')).toBeVisible();
     await expect(page.getByRole('button', { name: 'START SYSTEM' })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'STORM PROTOCOL' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'LEVELS (1–20)' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'HOW TO PLAY' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'SETTINGS' })).toBeVisible();
 
@@ -153,14 +153,16 @@ test.describe('KINETIC STORM — G0998 Full Browser QA', () => {
     await page.getByRole('button', { name: 'MUTED' }).click();
     await page.getByRole('button', { name: 'Close Settings' }).click();
 
-    // STORM PROTOCOL modal
-    await page.getByRole('button', { name: 'STORM PROTOCOL' }).click();
-    await expect(page.getByRole('heading', { name: 'STORM PROTOCOL', exact: true })).toBeVisible();
+    // STORM PROTOCOL modal (20 levels)
+    await page.getByRole('button', { name: 'LEVELS (1–20)' }).click();
+    await expect(page.getByRole('heading', { name: /STORM PROTOCOL — 20 LEVELS/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Calibration Mode', exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Storm Protocol', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Apex Storm', exact: true })).toBeVisible();
+    await expect(page.locator('.level-chip')).toHaveCount(20);
     await page.screenshot({ path: path.join(SHOT_DIR, '04-storm-protocol.png') });
     await page.keyboard.press('Escape');
-    await expect(page.getByRole('heading', { name: 'STORM PROTOCOL', exact: true })).toBeHidden();
+    await expect(page.getByRole('heading', { name: /STORM PROTOCOL — 20 LEVELS/i })).toBeHidden();
 
     expect(consoleErrors).toEqual([]);
     expect(pageErrors).toEqual([]);
@@ -289,7 +291,7 @@ test.describe('KINETIC STORM — G0998 Full Browser QA', () => {
     const { consoleErrors, pageErrors, failedRequests } = await trackErrors(page);
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
-    await page.getByRole('button', { name: 'STORM PROTOCOL' }).click();
+    await page.getByRole('button', { name: 'LEVELS (1–20)' }).click();
     await page.getByRole('button', { name: /LAUNCH LEVEL 2$/i }).click();
     await expect(page.getByText('LEVEL 2 / 20')).toBeVisible();
 
@@ -308,7 +310,7 @@ test.describe('KINETIC STORM — G0998 Full Browser QA', () => {
     const { consoleErrors, pageErrors, failedRequests } = await trackErrors(page);
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
-    await page.getByRole('button', { name: 'STORM PROTOCOL' }).click();
+    await page.getByRole('button', { name: 'LEVELS (1–20)' }).click();
     await page.getByRole('button', { name: /LAUNCH LEVEL 2$/i }).click();
 
     const slider = page.getByRole('slider', { name: 'Power distribution potentiometer' });
